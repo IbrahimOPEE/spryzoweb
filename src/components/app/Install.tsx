@@ -22,11 +22,42 @@ import { app } from '../../data/app'
 export function InstallButton({
   variant = 'hero',
   className,
+  href,
+  hrefLabel,
 }: {
   variant?: 'hero' | 'compact'
   className?: string
+  /** When set, renders a real download link instead of the simulated install flow. */
+  href?: string
+  hrefLabel?: string
 }) {
   const { phase, progress, start, open } = useInstall()
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        aria-label={hrefLabel ?? 'Download Spryzo app'}
+        className={cn(
+          'install-sheen group relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold tracking-[-0.01em] text-white',
+          'bg-grove-600 shadow-[0_10px_24px_-12px_rgba(5,108,74,0.85)]',
+          'transition-[background-color,transform,box-shadow] duration-200',
+          'hover:bg-grove-700 hover:shadow-[0_14px_28px_-12px_rgba(5,108,74,0.8)]',
+          'active:scale-[0.985] active:shadow-[0_6px_14px_-8px_rgba(5,108,74,0.8)]',
+          variant === 'hero' ? 'h-14 w-full text-[15px]' : 'h-9 gap-1.5 px-4 text-[12.5px]',
+          className,
+        )}
+      >
+        <span className="relative flex items-center justify-center gap-2">
+          <Download
+            className={cn(variant === 'hero' ? 'h-[18px] w-[18px]' : 'h-3.5 w-3.5')}
+            strokeWidth={2.4}
+          />
+          <span>{hrefLabel ?? 'Download'}</span>
+        </span>
+      </a>
+    )
+  }
 
   const onClick = () => {
     if (phase === 'downloading') return

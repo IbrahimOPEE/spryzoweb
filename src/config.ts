@@ -10,6 +10,12 @@
 export const APP_CONFIG = {
   downloadUrl: 'https://downloads.spryzo.app/android/spryzo-4.2.0.apk',
   downloadFileName: 'spryzo-4.2.0.apk',
+  /** Hero download — customer app APK hosted on GitHub. */
+  customerDownloadUrl:
+    'https://github.com/IbrahimOPEE/spryzoweb/raw/refs/heads/main/public/downloads/spryzo-customer.apk?download=',
+  /** Navbar download — rider app APK hosted on GitHub. */
+  riderDownloadUrl:
+    'https://github.com/IbrahimOPEE/spryzoweb/raw/refs/heads/main/public/downloads/spryzo-rider.apk?download=',
   demoMode: true,
   /** Simulated transfer length in ms. */
   downloadDuration: 3400,

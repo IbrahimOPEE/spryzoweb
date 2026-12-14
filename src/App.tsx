@@ -17,6 +17,7 @@ import { ScreenshotGallery } from './components/app/ScreenshotGallery'
 import { SpryzoLogo } from './components/app/Brand'
 import { Reveal, SectionHeading } from './components/ui/Section'
 import { app } from './data/app'
+import { APP_CONFIG } from './config'
 import { formatCompact } from './lib/utils'
 
 /* ------------------------------------------------------------------ */
@@ -34,7 +35,11 @@ function TopBar() {
           <span className="hidden text-[12px] font-medium text-ink-400 sm:block">
             Free · {app.minAndroid}
           </span>
-          <InstallButton variant="compact" />
+          <InstallButton
+            variant="compact"
+            href={APP_CONFIG.riderDownloadUrl}
+            hrefLabel="Rider app"
+          />
         </div>
       </div>
     </header>
@@ -156,7 +161,7 @@ function Hero() {
             </div>
 
             <div className="mt-4">
-              <InstallButton />
+              <InstallButton href={APP_CONFIG.customerDownloadUrl} hrefLabel="Download customer app" />
             </div>
 
             <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-ink-500">
